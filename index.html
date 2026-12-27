@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro cantieri</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="theme-color" content="#ece4fb">
+<link rel="stylesheet" href="stile.css"></head><body>
+<header><div class="w"><div class="brand"><span id="logo"></span><span>Registro cantieri</span></div>
+<nav aria-label="Sezioni"><a href="#oggi">Oggi</a><a href="#registro">Registro</a><a href="#cantieri">Cantieri</a><a href="#report">Report</a></nav>
+<button class="b sy" id="bsync" hidden></button>
+<button class="b ic" id="bset" aria-label="Impostazioni" title="Impostazioni"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h9m5 0h2M2 14h2m5 0h9"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="6.500" cy="14" r="2.5"/></svg></button></div></header>
+<div class="w" id="msg" role="status">Carico il registro…</div>
+<main>
+<section id="oggi" data-v><div class="top">
+ <div class="scrivi"><h1>Cosa hai fatto oggi?</h1>
+  <div id="chat" aria-live="polite"></div>
+  <form id="fc"><textarea id="ci" rows="2" placeholder="Segnami 2 ore a…" aria-label="Scrivi le ore come in una chat"></textarea><div class="row"><button type="button" class="b ic" id="cmic" aria-label="Detta" title="Detta" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4 9.500a6 6 0 0 0 12 0M10 15.500V18"/></svg></button><button class="b p">Invia</button><button type="button" class="b" data-new="time">Modulo ore</button><button type="button" class="b" data-new="expense">Spesa</button></div></form>
+  <div class="timer"><div id="trun" hidden><h2 id="tt"></h2><div class="big num" id="clock">0:00:00</div><div class="row"><button class="b p" id="tstop">Ferma e registra</button><button class="b" id="tpause">Pausa</button><button class="b" id="tcancel">Annulla</button></div></div>
+  <p id="thint"></p><div class="picks" id="picks"></div></div></div>
+ <div class="wall"><div class="row sb"><h2 id="mname"></h2><div class="row"><button class="b ic" id="mprev" aria-label="Mese precedente">‹</button><button class="b" id="mnow">Oggi</button><button class="b ic" id="mnext" aria-label="Mese successivo">›</button></div></div>
+  <div class="cal" id="cal"></div><div class="kpi num" id="mk"></div>
+  <div class="giorno"><div class="row sb"><h3 id="dname"></h3><button class="b" id="dadd">Aggiungi</button></div><div id="dlist"></div></div></div></div>
+ <div class="chk" id="chk"><div class="w"><h2>Da controllare</h2><div id="chkl"></div></div></div>
+</section>
+<section id="registro" data-v hidden><div class="w"><div class="row sb"><h1>Registro</h1><div class="row"><button class="b p" data-new="time">Aggiungi ore</button><button class="b" data-new="expense">Aggiungi spesa</button></div></div>
+ <div class="filt"><label>Cantiere<select id="fs"></select></label><label>Dal<input type="date" id="f1"></label><label>Al<input type="date" id="f2"></label><label>Stato<select id="ft"><option value="">Tutti</option><option value="aperta">Da inviare</option><option value="fatturata">Inviate</option><option value="pagata">Pagate</option><option value="multi">Citano più cantieri</option></select></label><label>Attività<select id="fa"></select></label><label>Cerca<input id="fq" type="search" placeholder="Fornitore, persona, lavoro"></label></div>
+ <div class="chips" style="margin-bottom:22px"><button data-per="0">Questo mese</button><button data-per="-1">Mese scorso</button><button data-per="x">Azzera filtri</button></div>
+ <div class="tutte"><label class="ck"><input type="checkbox" id="sall"><b id="salll">Seleziona tutte</b></label><div class="num" id="fk"></div></div>
+ <div id="flist"></div><button class="b" id="fmore" hidden>Mostra altre voci</button></div>
+ <div id="bar" hidden><div class="w"><b class="num" id="bn"></b><div class="row"><button class="b p" data-sm="fatturata">Segna inviate</button><button class="b" data-sm="pagata">Pagate</button><button class="b" data-sm="aperta">Da inviare</button><button class="b" id="bpdf">Crea report</button><button class="b" id="bnone">Deseleziona</button></div></div></div></section>
+<section id="cantieri" data-v hidden><div class="w"><div class="row sb"><h1>Cantieri</h1><button class="b p" id="snew">Nuovo cantiere</button></div><div class="sites" id="slist"></div>
+ <h2 style="margin:48px 0 6px">Dove va il tuo tempo</h2><p class="mut" style="margin-bottom:14px">L'attività è dedotta dalla prima parte della nota. Puoi correggerla in ogni voce.</p><div id="acts"></div></div></section>
+<section id="report" data-v hidden><div class="w"><h1 style="margin-bottom:24px">Report da inviare</h1><div class="rep"><div class="ctl">
+ <div id="rsel" class="ctl" hidden><p><b id="rseln"></b> scelte nel registro.</p><button class="b" id="rselx">Torna a scegliere per periodo</button></div>
+ <div id="rfil" class="ctl"><div class="chips"><button id="rm0">Questo mese</button><button id="rm1">Mese scorso</button><button id="rall">Tutto</button></div>
+ <div class="g2"><label>Dal<input type="date" id="rd1"></label><label>Al<input type="date" id="rd2"></label></div>
+ <label>Cantiere<select id="rs"></select></label>
+ <label>Stato<select id="rt"><option value="aperta">Da inviare</option><option value="fatturata">Inviate</option><option value="pagata">Pagate</option><option value="">Tutte</option></select></label></div>
+ <div><label class="ck"><input type="checkbox" id="rdet" checked>Mostra il dettaglio delle attività</label><label class="ck"><input type="checkbox" id="reur" checked>Mostra il totale in euro alla fine</label></div>
+ <button class="b p" id="xpdf">Scarica PDF</button><div class="g2"><button class="b" id="xcsv">Excel (CSV)</button><button class="b" id="xtxt">Copia testo</button></div><button class="b" id="xmail">Copia testo per la mail</button><button class="b" id="blogo">Nome e logo del PDF</button>
+ <div id="rmark" class="ctl"><p class="mut">Dopo averlo spedito:</p><button class="b" data-mark="fatturata" id="rinv"></button></div></div>
+ <div class="paper" id="paper"></div></div></div></section>
+</main>
+<dialog id="de" aria-labelledby="deh"><form id="fe"><div class="row sb"><h2 id="deh">Nuova voce</h2><button type="button" class="b ic" data-close aria-label="Chiudi">×</button></div>
+ <p id="dinfo" class="mut" hidden></p>
+ <div class="seg"><label><input type="radio" name="ty" id="ty1" value="time" checked><span>Ore</span></label><label><input type="radio" name="ty" id="ty2" value="expense"><span>Spesa</span></label></div>
+ <div class="g2"><label>Cantiere<select id="es" required></select></label><label>Data<input type="date" id="ed" required></label></div>
+ <div id="bt" class="ctl" style="gap:8px"><label>Ore<input id="eh" inputmode="text" autocomplete="off" placeholder="1:30 oppure 1,5"></label><div class="chips" id="hch"></div></div>
+ <label id="bx">Importo in euro<input id="ea" inputmode="decimal" autocomplete="off" placeholder="25,00"></label>
+ <label>Cosa hai fatto<textarea id="en" required></textarea></label><button type="button" class="b" id="mic" hidden>Detta la nota</button>
+ <div class="g2"><label>Attività<select id="ec"></select></label><label>Stato<select id="et"><option value="aperta">Da inviare</option><option value="fatturata">Inviata</option><option value="pagata">Pagata</option></select></label></div>
+ <details id="dsp"><summary>Dividi con un altro cantiere</summary><div class="g2"><label>Altro cantiere<select id="xs"></select></label><label>Ore da spostare<input id="xh" autocomplete="off" placeholder="0:30"></label></div></details>
+ <p id="eerr" class="err" role="alert" hidden></p>
+ <div class="row"><button class="b p" id="esave">Salva</button><button type="button" class="b" id="edup">Duplica a oggi</button><button type="button" class="b d" id="edel">Elimina</button></div></form></dialog>
+<dialog id="ds" aria-labelledby="dsh"><form id="fsi"><div class="row sb"><h2 id="dsh">Cantiere</h2><button type="button" class="b ic" data-close aria-label="Chiudi">×</button></div>
+ <div class="row" style="flex-wrap:nowrap;gap:18px"><div id="sprev"></div><label style="flex:1">Nome<input id="sn" required></label></div>
+ <fieldset><legend>Forma</legend><div class="scelte" id="pform"></div></fieldset><fieldset><legend>Colore</legend><div class="scelte" id="pcol"></div></fieldset>
+ <div class="g2"><label>Cliente<input id="sc" list="cls"></label><label>Ore previste<input id="sb" inputmode="decimal" placeholder="Nessun limite"></label></div><datalist id="cls"></datalist>
+ <label class="ck"><input type="checkbox" id="sar">Cantiere chiuso: nascondilo dal cronometro</label><p id="serr" class="err" role="alert" hidden></p><div class="row"><button class="b p">Salva</button></div></form></dialog>
+<dialog id="di" aria-labelledby="dih"><form id="fi"><div class="row sb"><h2 id="dih">Impostazioni</h2><button type="button" class="b ic" data-close aria-label="Chiudi">×</button></div>
+ <h3>Report e PDF</h3><label>Il tuo nome o quello dello studio<input id="is"></label>
+ <div class="row logor"><div id="lprev"></div><div class="row"><button type="button" class="b" id="lup">Carica il logo</button><button type="button" class="b d" id="ldel">Togli</button><input type="file" id="lfile" accept="image/*" hidden></div></div>
+ <label>Nota in fondo al PDF, facoltativa<textarea id="inota" style="min-height:70px" placeholder="Contatti, coordinate per il pagamento…"></textarea></label>
+ <h3>Ore</h3><div class="g2"><label>Tariffa oraria €<input id="ir" inputmode="decimal" required></label><label>Arrotonda il cronometro<select id="io"><option value="1">Al minuto</option><option value="5">A 5 minuti</option><option value="15">A 15 minuti</option><option value="30">A 30 minuti</option></select></label></div>
+ <p class="mut">Una nuova tariffa vale per le voci da inviare. Quelle già inviate o pagate non cambiano.</p>
+ <p id="ierr" class="err" role="alert" hidden></p><div class="row"><button class="b p">Salva</button></div>
+ <h3>Promemoria delle 21</h3><p class="mut">Crea un evento che si ripete ogni sera nel tuo Google Calendar. Prima di salvarlo, imposta la notifica a 0 minuti: arriva sul telefono anche con l'app chiusa.</p><a class="b" id="acal" target="_blank" rel="noopener">Apri Google Calendar</a>
+ <div id="solo" class="ctl" hidden><h3>Telefono e computer</h3><div class="row"><button type="button" class="b" id="bsy2">Sincronizza i dispositivi</button><button type="button" class="b" id="binst" hidden>Installa l'app</button></div></div>
+ <h3>Copia di sicurezza</h3><div class="row"><button type="button" class="b" id="bexp">Scarica copia</button><button type="button" class="b" id="bimp">Importa copia</button><input type="file" id="bfile" accept=".json,application/json" hidden></div><p class="mut">L'importazione accetta anche le copie della vecchia app. Aggiunge ciò che manca e segna inviate le voci che lì lo erano già.</p></form></dialog>
+<dialog id="dy" aria-labelledby="dyh"><div class="corpo"><div class="row sb"><h2 id="dyh">Sincronizza i dispositivi</h2><button type="button" class="b ic" data-close aria-label="Chiudi">×</button></div>
+ <div id="yno" class="ctl"><p>I dati finiscono in un foglio Google nel tuo Drive, visibile solo a te. Si fa una volta sola, dal computer.</p>
+ <ol class="passi"><li><p>Copia il codice già pronto per te.</p><button type="button" class="b" id="ycopy">Copia il codice</button></li>
+ <li><p>Apri Google Apps Script, cancella quello che c'è, incolla il codice e salva.</p><a class="b" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">Apri Apps Script</a></li>
+ <li><p>In alto a destra scegli <b>Esegui il deployment</b>, poi <b>Nuovo deployment</b>, tipo <b>App web</b>. Imposta: Esegui come <b>Me</b>, Chi può accedere <b>Chiunque</b>.</p></li>
+ <li><p>Google chiede l'autorizzazione e avvisa che l'app non è verificata: è il codice che hai appena incollato tu. Scegli <b>Avanzate</b> e prosegui.</p></li>
+ <li><label>Incolla qui l'indirizzo dell'app web, quello che finisce con /exec<input id="yurl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label></li></ol>
+ <p id="yerr" class="err" role="alert" hidden></p><button type="button" class="b p" id="ygo">Collega</button></div>
+ <div id="ysi" class="ctl"><p id="ystato"></p><h3>Collega il telefono</h3><p>Inquadra il codice con la fotocamera e apri il collegamento con Chrome. Non mostrarlo ad altri: dà accesso al tuo registro.</p><div id="yqr"></div><div class="row"><button type="button" class="b" id="ylink">Copia il collegamento</button><button type="button" class="b" id="ynow">Sincronizza ora</button><button type="button" class="b d" id="yoff">Scollega</button></div></div></div></dialog>
+<dialog id="dc" aria-labelledby="dch"><div class="corpo"><h2 id="dch">Collegare questo dispositivo?</h2><p>Il registro di questo dispositivo si unirà a quello del collegamento che hai aperto. Continua solo se il collegamento l'hai creato tu.</p><div class="row"><button type="button" class="b p" id="cok">Collega</button><button type="button" class="b" data-close>Annulla</button></div></div></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Annulla</button></div>
+<script src="jspdf.js" defer></script><script src="autotable.js" defer></script><script src="qrcode.js" defer></script>
+<script src="forme.js"></script><script src="parla.js"></script><script src="codice.js"></script><script src="app.js"></script>
+</body></html>
