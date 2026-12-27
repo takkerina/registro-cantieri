@@ -1,4 +1,4 @@
-{"id":"./","name":"Registro cantieri","short_name":"Registro","description":"Le ore di lavoro, cantiere per cantiere","lang":"it","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ece4fb",
+{"id":"./","name":"Registro cantieri","short_name":"Registro","description":"Le ore di lavoro, cantiere per cantiere","lang":"it","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#142039",
 "icons":[{"src":"icona-192.png","sizes":"192x192","type":"image/png"},{"src":"icona-512.png","sizes":"512x512","type":"image/png"},{"src":"icona-tonda.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
 "shortcuts":[{"name":"Segna le ore","url":"./index.html?nuova=1","icons":[{"src":"icona-192.png","sizes":"192x192"}]}],
 "share_target":{"action":"./index.html","method":"GET","enctype":"application/x-www-form-urlencoded","params":{"title":"title","text":"text"}}}
