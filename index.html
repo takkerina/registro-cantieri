@@ -52,7 +52,7 @@
  <div class="row"><button class="b p" id="esave">Salva</button><button type="button" class="b" id="edup">Duplica a oggi</button><button type="button" class="b d" id="edel">Elimina</button></div></form></dialog>
 <dialog id="ds" aria-labelledby="dsh"><form id="fsi"><div class="row sb"><h2 id="dsh">Cantiere</h2><button type="button" class="b ic" data-close aria-label="Chiudi">×</button></div>
  <div class="row" style="flex-wrap:nowrap;gap:18px"><div id="sprev"></div><label style="flex:1">Nome<input id="sn" required></label></div>
- <fieldset><legend>Forma</legend><div class="scelte" id="pform"></div></fieldset><fieldset><legend>Colore</legend><div class="scelte" id="pcol"></div></fieldset>
+ <fieldset id="fform"><legend>Forma</legend><div class="scelte" id="pform"></div></fieldset><fieldset><legend>Colore: quelli con una sigla sono già di un altro cantiere</legend><div class="scelte" id="pcol"></div></fieldset>
  <div class="g2"><label>Cliente<input id="sc" list="cls"></label><label>Ore previste<input id="sb" inputmode="decimal" placeholder="Nessun limite"></label></div><datalist id="cls"></datalist>
  <label class="ck"><input type="checkbox" id="sar">Cantiere chiuso: nascondilo dal cronometro</label><p id="serr" class="err" role="alert" hidden></p><div class="row"><button class="b p">Salva</button></div></form></dialog>
 <dialog id="di" aria-labelledby="dih"><form id="fi"><div class="row sb"><h2 id="dih">Impostazioni</h2><button type="button" class="b ic" data-close aria-label="Chiudi">×</button></div>
@@ -60,6 +60,7 @@
  <div class="row logor"><div id="lprev"></div><div class="row"><button type="button" class="b" id="lup">Carica il logo</button><button type="button" class="b d" id="ldel">Togli</button><input type="file" id="lfile" accept="image/*" hidden></div></div>
  <label>Nota in fondo al PDF, facoltativa<textarea id="inota" style="min-height:70px" placeholder="Contatti, coordinate per il pagamento…"></textarea></label>
  <h3>Ore</h3><div class="g2"><label>Tariffa oraria €<input id="ir" inputmode="decimal" required></label><label>Arrotonda il cronometro<select id="io"><option value="1">Al minuto</option><option value="5">A 5 minuti</option><option value="15">A 15 minuti</option><option value="30">A 30 minuti</option></select></label></div>
+ <label class="ck"><input type="checkbox" id="idis">Mostra i disegni dei cantieri accanto ai nomi</label>
  <p class="mut">Una nuova tariffa vale per le voci da inviare. Quelle già inviate o pagate non cambiano.</p>
  <p id="ierr" class="err" role="alert" hidden></p><div class="row"><button class="b p">Salva</button></div>
  <h3>Promemoria delle 21</h3><p class="mut">Crea un evento che si ripete ogni sera nel tuo Google Calendar. Prima di salvarlo, imposta la notifica a 0 minuti: arriva sul telefono anche con l'app chiusa.</p><a class="b" id="acal" target="_blank" rel="noopener">Apri Google Calendar</a>

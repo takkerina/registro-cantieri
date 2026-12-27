@@ -90,3 +90,15 @@ nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--lin
 @media(max-width:420px){.brand{font-size:20px}.brand .fi{width:26px}}
 @media(min-width:681px){.e .x{display:contents}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.et{background:var(--c);border-radius:9px;padding:2px 10px}
+.nomi .picks{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}.nomi .picks .et{background:var(--c);min-height:48px;border-radius:14px;padding:6px 12px;font-size:15px;text-align:center}.nomi .picks .et:hover{box-shadow:0 0 0 2px var(--ink)}.nomi .picks .et[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.nomi .e{grid-template-columns:minmax(0,1fr) 74px 92px 44px}.nomi .e.c{grid-template-columns:30px minmax(0,1fr) 74px 92px 44px}.nomi .giorno .e{grid-template-columns:minmax(0,1fr) auto 44px}.nomi .e .d{margin-top:4px}
+.nomi .day{flex-direction:column;align-items:stretch;justify-content:flex-start}.nomi .day .fa{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 3px;font-size:13px;line-height:1.1;font-weight:600}.fa u{text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fa .br{display:none}
+.nomi .day:not(.e) .n{background:#fff;color:var(--ink);padding:3px 6px;border-radius:9px;left:4px;top:4px}.nomi .day.now .n{background:var(--vio);color:#fff}.nomi .day .h{background:#fff;padding:3px 5px;border-radius:9px;right:4px;bottom:4px}
+.nomi .day:not(.e){padding-block:24px 22px;background:var(--z,#f8f5fc)}
+.nomi .site .hd{grid-template-columns:minmax(0,1fr)}.nomi .site .mut,.nomi .site .kpi span{color:var(--ink)}
+@media(max-width:900px){.nomi .day:not(.e){padding-block:22px 0}.nomi .day .h{display:none}.fa .lu{display:none}.fa .br{display:inline}}
+@media(max-width:680px){.nomi .picks{grid-template-columns:repeat(2,minmax(0,1fr))}.nomi .e,.nomi .giorno .e{grid-template-columns:minmax(0,1fr) 44px}.nomi .e.c{grid-template-columns:28px minmax(0,1fr) 44px}.nomi .e .x{grid-column:1/-1}.nomi .e.c .x{grid-column:2/-1}}
+.nomi .day.m{padding-block:24px 0!important}.nomi .day.m .h{display:none}
+@media(max-width:900px){.nomi .day.m{padding-top:22px!important}.nomi .day.m .fa u{display:none}}
+#pcol button{font-size:13px;font-weight:600;color:var(--ink)}#pcol button:disabled{cursor:not-allowed;opacity:.55}
